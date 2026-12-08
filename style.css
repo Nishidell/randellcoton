@@ -20,7 +20,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 50px;
+    gap: 16px;
+    padding: 16px 50px;
     
     /* Default State: Transparent with no shadow */
     background-color: transparent; 
@@ -42,7 +43,7 @@ body {
 .nav-links {
     list-style: none;
     display: flex;
-    gap: 30px;
+    gap: 28px;
 }
 
 .nav-links a:hover {
@@ -65,22 +66,66 @@ body {
     color: #8caba1; /* Lighter green hover for the cream background */
 }
 
+/* --- Day / Night Fixed Scenery Backdrop --- */
+.scene-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.scene-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    transition: opacity 0.8s ease;
+}
+
+.scene-day {
+    background-image: linear-gradient(rgba(252, 244, 232, 0.36), rgba(252, 244, 232, 0.25)), url('images/origbig2.png');
+    opacity: 1;
+}
+
+.scene-night {
+    background-image: linear-gradient(rgba(12, 16, 24, 0.42), rgba(12, 16, 24, 0.48)), url('images/origbig.png');
+    opacity: 0;
+}
+
+body.theme-black .scene-day {
+    opacity: 0;
+}
+
+body.theme-black .scene-night {
+    opacity: 1;
+}
+
 /* --- Sections --- */
+.panel,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
 .panel {
   min-height: 100vh; /* Every section takes up the full screen height */
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 80px 20px 20px 20px; /* Top padding ensures navbar doesn't cover content */
+  padding: 95px 20px 40px 20px; /* Top padding ensures navbar doesn't cover content */
+  scroll-margin-top: 10px;
 }
 
 .content-box {
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(4px);
   padding: 40px;
   border-radius: 15px;
   text-align: center;
   max-width: 800px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
 }
 
 /* --- SECTION 1: The Hero/Welcome Area --- */
@@ -95,6 +140,11 @@ body {
     
     /* text inside the hero section*/
     color: white; 
+    padding-bottom: 100px;
+
+    /* Feather the bottom edge smoothly into the Day/Night backdrop */
+    -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
 }
 
 
@@ -115,6 +165,7 @@ body {
 
 /* Aligns the icon and text horizontally */
 .logo-container {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -125,8 +176,24 @@ body {
     width: 35px;
     height: 35px;
     object-fit: contain;
+    transition: filter 0.4s ease;
+}
 
-    animation: ghibliFloat 4s ease-in-out infinite; 
+.nav-jiji-hanging {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 24px;
+    width: 92px;
+    z-index: 95;
+    transform-origin: top center;
+    animation: swing 4s ease-in-out infinite;
+    pointer-events: none;
+    transition: filter 0.4s ease;
+}
+
+@keyframes swing {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
 }
 
 @keyframes blink {
@@ -136,16 +203,7 @@ body {
 
 /* --- SECTION 2: About Me --- */
 #about {
-
-    background-color: #fcf4e8; 
-    
-    background-image: repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 10px,
-        rgba(246, 215, 222, 0.4) 10px, /* Soft pink */
-        rgba(246, 215, 222, 0.4) 11px   /* Stripe width is only 1px */
-    );
+    background-color: transparent;
 }
 
 .about-container {
@@ -193,35 +251,9 @@ body {
 
 /* --- SECTION 3: Projects --- */
 #projects {
-
     position: relative;
-    background-color: #ebf4e6; 
-
-    background-image: 
-        linear-gradient(45deg, rgba(140, 171, 161, 0.15) 25%, transparent 25%), 
-        linear-gradient(-45deg, rgba(140, 171, 161, 0.15) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(140, 171, 161, 0.15) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(140, 171, 161, 0.15) 75%);
-    background-size: 20px 20px;
-    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-    
-
+    background-color: transparent;
     padding: 100px 20px; 
-}
-
-#projects::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 150px; 
-    
-
-    background: linear-gradient(to bottom, #fcf4e8 0%, rgba(252, 244, 232, 0) 100%);
-    
-    z-index: 1; 
-    pointer-events: none;
 }
 
 #projects h2 {
@@ -329,20 +361,48 @@ body {
     transform: scale(1.03); 
 }
 
-/* --- THE "IN PROGRESS" BUTTON STATE --- */
-.card-link.in-progress {
-    background-color: #d4c5b0; 
-    color: #7a6c58; 
-    
+/* Cybersecurity Example Case Cards */
+.card-image.cyber-placeholder {
+    background: linear-gradient(135deg, #1b2430 0%, #243642 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #8caba1;
+}
 
-    cursor: not-allowed; 
+.card-image.cyber-placeholder i {
+    font-size: 2.8rem;
+    color: #f5d782;
+}
+
+.card-image.cyber-placeholder span {
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    color: #cddbca;
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 3px 12px;
+    border-radius: 999px;
+}
+
+.case-tags {
+    font-size: 0.95rem !important;
+    font-weight: bold;
+    color: #8caba1 !important;
+    margin-bottom: 10px !important;
+}
+
+.card-link.example-badge {
+    background-color: #3c4654;
+    color: #e0e0e0;
+    cursor: default;
     box-shadow: none;
 }
 
-/* Remove the hover animation so it feels locked/inactive */
-.card-link.in-progress:hover {
-    background-color: #d4c5b0; 
-    transform: none; 
+.card-link.example-badge:hover {
+    background-color: #3c4654;
+    transform: none;
 }
 
 /* --- SECTION 4: Contact / Footer --- */
@@ -354,7 +414,11 @@ body {
     
     color: #fcf4e8; 
     text-align: center;
-    padding: 100px 20px 40px; 
+    padding: 135px 20px 45px; 
+
+    /* Feather the top edge smoothly from the Day/Night backdrop */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 24%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 24%);
 }
 
 .footer-content {
@@ -374,22 +438,59 @@ body {
     color: #cddbca; 
 }
 
-/* The Email Button */
+/* The Email & Copy Actions */
+.email-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
 .email-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     background-color: #fcf4e8; 
     color: #4a5d4e; 
     text-decoration: none;
-    font-size: 1.3rem;
-    padding: 12px 35px;
+    font-size: 1.25rem;
+    padding: 12px 30px;
     border-radius: 30px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    margin-bottom: 40px;
 }
 
 .email-btn:hover {
     transform: translateY(-4px); 
     box-shadow: 0 8px 20px rgba(252, 244, 232, 0.2); 
+}
+
+.copy-email-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: transparent;
+    color: #fcf4e8;
+    border: 2px solid rgba(252, 244, 232, 0.7);
+    font-family: inherit;
+    font-size: 1.2rem;
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.copy-email-btn:hover {
+    transform: translateY(-4px);
+    background-color: rgba(252, 244, 232, 0.14);
+    border-color: #fcf4e8;
+}
+
+.copy-email-btn.copied {
+    background-color: #8caba1;
+    border-color: #8caba1;
+    color: #ffffff;
 }
 
 /* Social Links */
@@ -420,265 +521,612 @@ body {
     margin-bottom: 0 !important;
 }
 
-/* --- THE STORYBOOK JOURNEY --- */
-.storybook {
+/* --- THE LEVEL MAP JOURNEY --- */
+.journey-section {
+    flex-direction: column;
+}
+
+.journey-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.journey-title {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+    color: #2f4234;
+    text-shadow: 0 2px 10px rgba(252, 244, 232, 0.9);
+}
+
+.journey-subtitle {
+    color: #2f4234;
+    font-size: 1.2rem;
+    text-shadow: 0 1px 8px rgba(252, 244, 232, 0.95);
+}
+
+.level-map {
     display: flex;
-    max-width: 900px;
+    flex-direction: column;
+    width: 100%;
+    max-width: 760px;
     margin: 0 auto;
-    
-    /* VINTAGE PAPER TEXTURE */
-    background-color: #fdf8e9; 
-    background-image: radial-gradient(#e6dcc8 1px, transparent 1px);
-    background-size: 10px 10px; /* Creates a very subtle dotted/grainy paper feel */
-    
-    border-radius: 5px 15px 15px 5px; 
-    box-shadow: 0 20px 40px rgba(0,0,0,0.15), 0 5px 15px rgba(0,0,0,0.05); 
-    position: relative;
+    gap: 10px;
 }
 
-/* --- THE RED RIBBON BOOKMARK --- */
-.bookmark-ribbon {
-    position: absolute;
-    top: -10px; /* Hangs slightly over the top of the book */
-    left: 50%;
-    transform: translateX(-50%); /* Centers it exactly on the spine */
-    width: 35px;
-    height: 120px;
-    background-color: #d14949; /* Kiki's Bow Red */
-    z-index: 10;
-    box-shadow: 2px 3px 8px rgba(0,0,0,0.2);
-    
-    /* This cuts the bottom of the ribbon into that classic "V" shape! */
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%);
+.level-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+    padding-right: 70px;
 }
 
-/* --- JIJI MASCOT PLACEMENT (Hanging) --- */
-.jiji-book-mascot {
-    position: absolute;
-    top: 0px; /* Adjusts him down so his paws grip the top edge */
-    right: -130px; /* Keeps him perched on the right page */
-    width: 150px; /* Makes him significantly bigger! */
-    z-index: 15;
-    
-    /* We change the pivot point to his paws (top center) so he swings naturally */
-    transform-origin: top center; 
-    animation: swing 4s ease-in-out infinite; 
+.level-trail.trail-right + .level-step {
+    flex-direction: row-reverse;
+    padding-right: 0;
+    padding-left: 70px;
 }
 
-/* A gentle side-to-side swinging animation instead of floating */
-@keyframes swing {
-    0%, 100% { transform: rotate(-4deg); }
-    50% { transform: rotate(4deg); }
+.level-node {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    background-color: #8caba1;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #5b776d, 0 10px 18px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.2s ease;
 }
 
-/* --- 3D BOOK PAGES --- */
-.my-page {
-    /* We move the vintage texture directly onto the individual pages */
-    background-color: #fdf8e9; 
+.level-node:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+
+.level-node:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #5b776d;
+}
+
+.level-step.is-open .level-node {
+    background-color: #d14949;
+    box-shadow: 0 6px 0 #9e2f2f, 0 0 0 6px rgba(209, 73, 73, 0.2);
+}
+
+.level-card {
+    flex: 1;
+    background-color: #fdf8e9;
     background-image: radial-gradient(#e6dcc8 1px, transparent 1px);
     background-size: 10px 10px;
-    padding: 40px;
-    border: 1px solid #e6dcc8; /* Creates a slight edge to the paper */
-    overflow: hidden;
+    border: 2px solid #e6dcc8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
 }
 
-/* Typography inside the book */
+.level-step.is-open .level-card {
+    border-color: #d14949;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.level-card-header {
+    cursor: pointer;
+}
+
+.level-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.level-badge {
+    display: inline-block;
+    background-color: #ebf4e6;
+    color: #4a5d4e;
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
 .chapter-title {
-    font-size: 1.8rem;
-    color: #d14949; /* Deep red for chapter headings */
-    margin-bottom: 5px;
+    font-size: 1.7rem;
+    color: #d14949;
     border-bottom: 1px dashed #d4c5b0;
-    padding-bottom: 5px;
+    padding-bottom: 6px;
 }
 
 .page-date {
-    display: block;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: #8caba1;
     font-weight: bold;
-    margin-bottom: 15px;
 }
 
-.page p {
+.level-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease, margin-top 0.35s ease;
+}
+
+.level-step.is-open .level-details {
+    grid-template-rows: 1fr;
+    margin-top: 12px;
+}
+
+.level-details-inner {
+    overflow: hidden;
+}
+
+.level-details p {
     color: #4a5d4e;
     font-size: 1.15rem;
     line-height: 1.6;
 }
 
-.page-number {
-    position: absolute;
-    bottom: 20px;
-    right: 30px;
-    font-size: 1.2rem;
-    color: #a89f91;
+/* Dotted Candy-Crush Trail Between Nodes */
+.level-trail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
 }
 
-/* --- SLIDING BOOK MECHANICS --- */
-.storybook-wrapper {
-    overflow: hidden; 
-    margin: 0 60px; /* Creates 60px of blank space on the left and right for the arrows! */
+.level-trail span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #d4c5b0;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.level-trail.trail-right span:nth-child(1) { transform: translateX(-110px); }
+.level-trail.trail-right span:nth-child(2) { transform: translateX(-38px); }
+.level-trail.trail-right span:nth-child(3) { transform: translateX(38px); }
+.level-trail.trail-right span:nth-child(4) { transform: translateX(110px); }
+
+.level-trail.trail-left span:nth-child(1) { transform: translateX(110px); }
+.level-trail.trail-left span:nth-child(2) { transform: translateX(38px); }
+.level-trail.trail-left span:nth-child(3) { transform: translateX(-38px); }
+.level-trail.trail-left span:nth-child(4) { transform: translateX(-110px); }
+
+/* --- HALF-CLOCK MODE SWITCHER --- */
+/* --- FLOATING BOTTOM-RIGHT HALF-CLOCK BUTTON --- */
+.floating-clock-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 14px 8px;
+    border-radius: 20px;
+    border: 2px solid #d4c5b0;
+    background-color: rgba(252, 244, 232, 0.92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
+}
+
+.floating-clock-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+.floating-clock-svg {
+    width: 72px;
+    height: 43px;
+    display: block;
+}
+
+.floating-clock-label {
+    font-family: "Patrick Hand", cursive;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #4a5d4e;
+    line-height: 1.1;
+}
+
+.clock-half-light {
+    fill: #fbe9b7;
+}
+
+.clock-half-dark {
+    fill: #252c37;
+}
+
+.clock-tick {
+    stroke: #8caba1;
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.7;
+}
+
+.clock-arch {
+    fill: none;
+    stroke: #d4c5b0;
+    stroke-width: 9;
+    stroke-linecap: round;
+}
+
+.clock-needle {
+    transform-box: view-box;
+    transform-origin: 100px 100px;
+    transform: rotate(-45deg);
+    transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body.theme-black .clock-needle {
+    transform: rotate(45deg);
+}
+
+.clock-hand-line {
+    stroke: #4a5d4e;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke 0.4s ease;
+}
+
+body.theme-black .clock-hand-line {
+    stroke: #f5d782;
+}
+
+.clock-pivot-outer {
+    fill: #d4c5b0;
+}
+
+.clock-pivot-inner {
+    fill: #4a5d4e;
+    transition: fill 0.4s ease;
+}
+
+body.theme-black .clock-pivot-inner {
+    fill: #252c37;
+}
+
+/* --- CERTIFICATIONS & PREVIEW MODAL --- */
+.certifications-section {
+    background-color: transparent;
+    padding: 90px 20px;
+    min-height: auto;
+}
+
+.certs-container {
     width: 100%;
+    max-width: 1000px;
+}
+
+.certs-container h2 {
+    font-size: 2.6rem;
+    color: #4a5d4e;
+    margin-bottom: 10px;
+}
+
+.certs-subtitle {
+    color: #6b887e;
+    font-size: 1.2rem;
+    margin-bottom: 36px;
+}
+
+.certs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.cert-card {
+    background-color: #ffffff;
+    border-radius: 18px;
+    border: 2px solid #ebf4e6;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.8s ease, border-color 0.8s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+.cert-preview-thumb {
     position: relative;
-    max-width: 1000px; /* Wider to fit the arrows */
+    width: 100%;
+    height: 175px;
+    border: none;
+    background-color: #fdf8e9;
+    background-image: radial-gradient(#e6dcc8 1px, transparent 1px);
+    background-size: 10px 10px;
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
     display: flex;
     align-items: center;
+    justify-content: center;
 }
 
-.storybook {
-    overflow: hidden; /* This hides Spread 2 until we slide it in! */
-}
-
-
-/* --- NAVIGATION ARROWS --- */
-.book-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: #8caba1;
-    color: white;
-    border: none;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    font-size: 1.2rem;
-    cursor: pointer;
-    z-index: 20;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    transition: background-color 0.3s, transform 0.3s;
-}
-
-.book-nav:hover {
-    background-color: #4a5d4e;
-    transform: translateY(-50%) scale(1.1);
-}
-
-.left-arrow { left: 0; }
-.right-arrow { right: 0; }
-
-.hidden-arrow {
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* --- MOBILE RESPONSIVENESS (The Scroll) --- */
-@media (max-width: 768px) {
-    .storybook {
-        flex-direction: column; /* Stacks the pages on phones */
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    }
-    .left-page, .right-page {
-        box-shadow: none; /* Removes the spine effect on mobile */
-        border-right: none;
-        border-bottom: 1px dashed #d4c5b0; /* Just a line between pages */
-    }
-}
-
-/* --- HOWL'S MAGIC DOOR DIAL --- */
-.door-dial-wrapper {
-    position: relative;
-    width: 140px;
-    height: 140px;
-    margin: 0 auto 50px auto;
-}
-
-/* The Little Metal Arrow at the top */
-.dial-pointer {
-    position: absolute;
-    top: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0; 
-    height: 0; 
-    border-left: 12px solid transparent;
-    border-right: 12px solid transparent;
-    border-top: 18px solid #4a5d4e; /* Dark green metal pointer */
-    z-index: 10;
-    filter: drop-shadow(0 3px 3px rgba(0,0,0,0.3));
-}
-
-/* The Wheel Itself */
-.magic-wheel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
+.cert-preview-thumb img {
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cert-placeholder-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #8caba1;
+    font-family: inherit;
+    font-size: 1.1rem;
+}
+
+.cert-placeholder-badge i {
+    font-size: 2.4rem;
+    color: #d14949;
+}
+
+.cert-hover-tag {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: rgba(74, 93, 78, 0.88);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    opacity: 0.9;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cert-preview-thumb:hover .cert-hover-tag {
+    transform: scale(1.05);
+}
+
+.cert-info {
+    padding: 20px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.cert-info h3 {
+    font-size: 1.5rem;
+    color: #4a5d4e;
+    border-bottom: 2px solid #f6d7de;
+    padding-bottom: 4px;
+    display: inline-block;
+    align-self: center;
+}
+
+.cert-meta {
+    color: #6b887e;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}
+
+.cert-preview-btn {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.cert-modal [hidden],
+.cert-modal[hidden] {
+    display: none !important;
+}
+
+.cert-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background-color: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.cert-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    background-color: #fcf4e8;
+    color: #4a5d4e;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    border: 2px solid #d4c5b0;
+}
+
+.cert-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
+    border: none;
+    background-color: #8caba1;
+    color: #ffffff;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.cert-modal-close:hover {
+    background-color: #4a5d4e;
+}
+
+.cert-modal-preview {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e6dcc8;
+    min-height: 260px;
+    max-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    border: 6px solid #d4c5b0; /* Vintage brass housing */
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15), inset 0 0 10px rgba(0,0,0,0.5);
-    /* This makes the wheel physically spin when we change the rotation in JS! */
-    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); 
-    transform: rotate(45deg); /* Default starting position (Green at the top) */
+    margin-bottom: 16px;
 }
 
-/* The 4 Magic Colors */
-.quadrant { cursor: pointer; transition: filter 0.3s; }
-.quadrant:hover { filter: brightness(1.2); }
-.quadrant.green { background-color: #7ab547; }
-.quadrant.black { background-color: #2b2b2b; }
-.quadrant.blue { background-color: #4b8bbe; }
-.quadrant.red { background-color: #d14949; }
-
-/* --- SKILLS GRID --- */
-.skills-grid { 
-    display: flex; 
-    flex-wrap: wrap; 
-    gap: 15px; 
-    justify-content: center; 
-    max-width: 800px; 
-    margin: 0 auto; 
+.cert-modal-preview img {
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    display: block;
 }
 
-.skill-card { 
-    background-color: white; 
-    color: #4a5d4e; 
-    padding: 12px 24px; 
-    border-radius: 8px; 
-    font-weight: bold; 
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-    border: 2px solid #ebf4e6; 
-    transition: transform 0.3s, opacity 0.3s; 
+.cert-modal-preview iframe {
+    width: 100%;
+    height: 60vh;
+    border: none;
+    display: block;
 }
 
-.skill-card:hover { 
-    transform: scale(1.05); 
+.cert-modal-open {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 1rem;
+    padding: 8px 20px;
+}
+
+.cert-modal-empty {
+    padding: 32px;
+    text-align: center;
+    color: #6b887e;
+}
+
+.cert-modal-empty i {
+    font-size: 3rem;
+    color: #d14949;
+    margin-bottom: 12px;
+}
+
+.cert-modal-empty code {
+    background-color: rgba(140, 171, 161, 0.16);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.cert-modal-footer {
+    text-align: center;
+}
+
+.cert-modal-footer h3 {
+    font-size: 1.7rem;
+    margin-bottom: 4px;
+}
+
+.cert-modal-footer p {
+    color: #6b887e;
+    font-size: 1.1rem;
 }
 
 
 /* ==========================================
-   GLOBAL THEME SPELLS (Environmental Shift)
+   GLOBAL THEME SPELLS (Light vs. Dark Mode)
    ========================================== */
 
 /* Smoothly transitions colors across the whole page */
-body, .panel, .content-box, .project-card, .skill-card, .my-page, h1, h2, h3, p, .card-link {
+body, .panel, .content-box, .about-container, .project-card, .skill-card, .level-card, h1, h2, h3, p, .card-link {
     transition: background-color 0.8s ease, color 0.8s ease, border-color 0.8s ease;
 }
 
-/* --- BLUE THEME (Port Haven) --- */
-body.theme-blue { background-color: #e6f0fa; color: #2c4763; }
-body.theme-blue #about, body.theme-blue #journey, body.theme-blue #skills, body.theme-blue #projects { background-color: #e6f0fa; }
-body.theme-blue .content-box, body.theme-blue .project-card, body.theme-blue .skill-card, body.theme-blue .my-page { background-color: #ffffff; color: #2c4763; border: 1px solid #b3cce6; }
-body.theme-blue h1, body.theme-blue h2, body.theme-blue h3 { color: #1f3752; border-bottom-color: #b3cce6;}
-body.theme-blue .card-link { background-color: #6a9ac4; }
-body.theme-blue .site-footer { background-image: linear-gradient(rgba(44, 71, 99, 0.85), rgba(44, 71, 99, 0.95)), url('images/background3.gif'); }
-
-/* --- RED THEME (Kingsbury) --- */
-body.theme-red { background-color: #faebeb; color: #5c2424; }
-body.theme-red #about, body.theme-red #journey, body.theme-red #skills, body.theme-red #projects { background-color: #faebeb; }
-body.theme-red .content-box, body.theme-red .project-card, body.theme-red .skill-card, body.theme-red .my-page { background-color: #ffffff; color: #5c2424; border: 1px solid #e6b3b3; }
-body.theme-red h1, body.theme-red h2, body.theme-red h3 { color: #4a1c1c; border-bottom-color: #e6b3b3; }
-body.theme-red .card-link { background-color: #d16b6b; }
-body.theme-red .site-footer { background-image: linear-gradient(rgba(92, 36, 36, 0.85), rgba(92, 36, 36, 0.95)), url('images/background3.gif'); }
-
-/* --- BLACK THEME (The Wastes / Dark Mode) --- */
-body.theme-black { background-color: #1a1a1a; color: #e0e0e0; }
-body.theme-black #about, body.theme-black #journey, body.theme-black #skills, body.theme-black #projects { background-color: #1a1a1a; }
-body.theme-black .content-box, body.theme-black .project-card, body.theme-black .skill-card, body.theme-black .my-page { background-color: #2b2b2b; color: #e0e0e0; border: 1px solid #444; }
-body.theme-black h1, body.theme-black h2, body.theme-black h3 { color: #ffffff; border-bottom-color: #555; }
+/* --- BLACK THEME (Cybersecurity / Dark Mode) --- */
+body.theme-black { background-color: #10141c; color: #e0e0e0; }
+body.theme-black #about,
+body.theme-black #journey,
+body.theme-black #projects,
+body.theme-black #certifications { background-color: transparent; background-image: none; }
+body.theme-black #navbar.scrolled {
+    background-color: rgba(26, 26, 26, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+body.theme-black #navbar.scrolled .logo,
+body.theme-black #navbar.scrolled .nav-links a { color: #e0e0e0; }
+body.theme-black #navbar.scrolled .nav-links a:hover { color: #8caba1; }
+body.theme-black .floating-clock-btn {
+    background-color: rgba(34, 40, 50, 0.92);
+    border-color: #556173;
+}
+body.theme-black .floating-clock-label {
+    color: #f5d782;
+}
+body.theme-black .nav-icon,
+body.theme-black .nav-jiji-hanging {
+    filter: drop-shadow(0 0 6px rgba(252, 244, 232, 0.72));
+}
+body.theme-black .content-box { background-color: rgba(28, 32, 40, 0.88); color: #e0e0e0; border: 1px solid #3c4654; }
+body.theme-black .about-container,
+body.theme-black .project-card,
+body.theme-black .level-card,
+body.theme-black .cert-card { background-color: #252b36; color: #e0e0e0; border: 1px solid #3c4654; }
+body.theme-black .journey-title,
+body.theme-black .journey-subtitle { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); }
+body.theme-black .cert-preview-thumb { background-color: #222222; background-image: radial-gradient(#3a3a3a 1px, transparent 1px); }
+body.theme-black .cert-placeholder-badge,
+body.theme-black .cert-meta,
+body.theme-black .certs-subtitle { color: #cccccc; }
+body.theme-black .cert-modal-dialog { background-color: #2b2b2b; color: #e0e0e0; border-color: #555555; }
+body.theme-black .cert-modal-preview { background-color: #1f1f1f; border-color: #444444; }
+body.theme-black .cert-modal-empty,
+body.theme-black .cert-modal-footer p { color: #cccccc; }
+body.theme-black .level-card { background-image: radial-gradient(#3a3a3a 1px, transparent 1px); }
+body.theme-black .level-step.is-open .level-card { border-color: #8caba1; }
+body.theme-black .level-node { border-color: #444; background-color: #3d3d3d; box-shadow: 0 6px 0 #111111, 0 10px 18px rgba(0, 0, 0, 0.3); }
+body.theme-black .level-step.is-open .level-node { background-color: #8caba1; color: #1a1a1a; box-shadow: 0 6px 0 #5b776d, 0 0 0 6px rgba(140, 171, 161, 0.2); }
+body.theme-black .level-badge { background-color: #3a3a3a; color: #e0e0e0; }
+body.theme-black .level-trail span { background-color: #555555; }
+body.theme-black .about-image img { border-color: #666666; }
+body.theme-black h1,
+body.theme-black h2,
+body.theme-black h3,
+body.theme-black #projects h2,
+body.theme-black #certifications h2,
+body.theme-black .card-content h3,
+body.theme-black .cert-info h3 { color: #ffffff; border-bottom-color: #555; }
 body.theme-black .card-link { background-color: #555555; }
-body.theme-black p, body.theme-black .page-date, body.theme-black .chapter-title { color: #cccccc; }
+body.theme-black .card-link:hover { background-color: #777777; }
+body.theme-black p,
+body.theme-black .about-text,
+body.theme-black .journey-subtitle,
+body.theme-black .level-details p,
+body.theme-black #projects p,
+body.theme-black .card-content p,
+body.theme-black .page-date,
+body.theme-black .chapter-title { color: #cccccc; }
 body.theme-black .site-footer { background-image: linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.98)), url('images/background3.gif'); }
+
+.empty-mode-note {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-style: italic;
+    opacity: 0.85;
+    margin: 20px 0 0 !important;
+}
+
+.empty-mode-note a {
+    color: inherit;
+    font-weight: bold;
+    text-decoration: underline;
+}
 
 /* The Global Spell Toggle */
 .hidden-magic { display: none !important; }
@@ -689,8 +1137,12 @@ body.theme-black .site-footer { background-image: linear-gradient(rgba(26, 26, 2
 @media (max-width: 768px) {
     
 
-    .panel, #projects, .site-footer {
+    .panel, #projects {
         padding: 80px 15px 40px 15px;
+    }
+
+    .site-footer {
+        padding: 120px 15px 40px 15px;
     }
 
 
@@ -700,13 +1152,34 @@ body.theme-black .site-footer { background-image: linear-gradient(rgba(26, 26, 2
 
 
     #navbar {
-        padding: 15px 20px;
+        padding: 12px 14px;
+        gap: 8px;
     }
     .nav-links {
-        gap: 15px;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
     }
     .nav-links a {
-        font-size: 1rem; 
+        font-size: 0.92rem; 
+    }
+    .floating-clock-btn {
+        right: 14px;
+        bottom: 14px;
+        padding: 8px 11px 6px;
+        border-radius: 16px;
+    }
+    .floating-clock-svg {
+        width: 58px;
+        height: 35px;
+    }
+    .floating-clock-label {
+        font-size: 0.85rem;
+    }
+    .nav-jiji-hanging {
+        width: 62px;
+        left: -4px;
+        top: calc(100% + 8px);
     }
     .logo {
         display: none; /* Hides the word "My Portfolio" on phones to save space,but keep lang si Jiji*/
@@ -721,8 +1194,38 @@ body.theme-black .site-footer { background-image: linear-gradient(rgba(26, 26, 2
         max-width: 200px; 
     }
 
+    /*  Journey Level Map */
+    .level-step,
+    .level-trail.trail-right + .level-step {
+        flex-direction: row;
+        padding: 0;
+        gap: 14px;
+    }
+
+    .level-node {
+        width: 54px;
+        height: 54px;
+        font-size: 1.4rem;
+    }
+
+    .level-card {
+        padding: 16px;
+    }
+
+    .level-trail {
+        align-items: flex-start;
+        padding-left: 22px;
+        gap: 8px;
+    }
+
+    .level-trail.trail-right span,
+    .level-trail.trail-left span {
+        transform: none;
+    }
+
     /* Projects Section */
-    .projects-grid {
+    .projects-grid,
+    .certs-grid {
         grid-template-columns: 1fr; 
         gap: 25px;
     }

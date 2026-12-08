@@ -14,18 +14,24 @@
 </head>
 <body>
 
+    <div class="scene-backdrop" aria-hidden="true">
+        <div class="scene-layer scene-day"></div>
+        <div class="scene-layer scene-night"></div>
+    </div>
+
     <nav id="navbar">
         <div class="logo-container">
             <h2 class="logo">Coton Portfolio</h2>
-            <img src="images/jiji-transparent-icon.png" alt="Icon" class="nav-icon">
+            <img src="images/jiji-transparent-icon.png" alt="Jiji cat logo" class="nav-icon">
+            <img src="images/jiji-hanging.png" alt="Jiji hanging from navbar" class="nav-jiji-hanging">
         </div>
 
-       <ul class="nav-links">
+        <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#journey">Journey</a></li>
-            <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
         </ul>
     </nav>
 
@@ -40,196 +46,405 @@
         <div class="about-container">
             
             <div class="about-image">
-                <img src="images/blackcat.jfif" alt="A picture of me">
+                <img src="images/blackcat.jfif" alt="Black cat mascot avatar">
             </div>
 
             <div class="about-text">
                 <h2>About Me</h2>
-                <p>Hello! I am a passionate web developer and aspiring SOC analyst inspired by the warmth and magic of Studio Ghibli films. I love solving complex problems and creating innovative solutions with the help of modern technologies.</p>
+                <p>Hello! I am an aspiring SOC Analyst and Data Analyst inspired by the warmth and quiet focus of Studio Ghibli films. My work centers on Blue Team operations, digital forensics, and SQL-driven data analysis, backed by hands-on Capture The Flag investigations, DataCamp certifications in Data Security and Associate Data Analysis, and practical experience in database and backend systems.</p>
                 <br>
-                <p>When I am not busy in academics, you can find me doing sports, drinking coffee, or thinking about my next big project.</p>
+                <p>Away from logs and packet captures, you can usually find me playing volleyball, drinking coffee, or organizing and joining community tech events.</p>
             </div>
 
         </div>
     </section>
 
-    <section id="journey" class="panel" style="flex-direction: column;">
-        <div class="journey-header" style="text-align: center;">
-            
-            <div style="position: relative; display: inline-block;">
-                <h2 style="font-size: 2.8rem; margin-bottom: 20px; color: #4a5d4e;">My Tale</h2>
-                
-                <img src="images/jiji-hanging.png" alt="Jiji" class="jiji-book-mascot">
-            </div>
-
-            <p style="color: #8caba1; margin-bottom: 40px;">Every protagonist has a beginning...</p>
+    <section id="journey" class="panel journey-section">
+        <div class="journey-header">
+            <h2 class="journey-title">My Tale</h2>
+            <p class="journey-subtitle">Every protagonist has a beginning. Tap any level as you scroll.</p>
         </div>
 
-        <div class="storybook-wrapper">
-            
-            <button id="prev-page" class="book-nav left-arrow"><i class="fa-solid fa-chevron-left"></i></button>
-            <button id="next-page" class="book-nav right-arrow"><i class="fa-solid fa-chevron-right"></i></button>
-
-            <div class="storybook" id="book-container">
-                
-                <div class="bookmark-ribbon"></div>
-
-                <div class="my-page">
-                    <div class="page-content">
-                        <h3 class="chapter-title">Chapter 1: The Academy</h3>
-                        <span class="page-date">2022 - 2023</span>
-                        <p>My journey began with a curiosity for how the digital world operates. I dove into the fundamentals of logic formulation and programming...</p>
+        <div class="level-map">
+            <div class="level-step is-open" data-level="1">
+                <button class="level-node" type="button" aria-expanded="true" aria-label="Toggle Level 1: The Academy">
+                    <span class="level-number">1</span>
+                </button>
+                <div class="level-card">
+                    <div class="level-card-header">
+                        <div class="level-meta">
+                            <span class="level-badge">Level 1</span>
+                            <span class="page-date">2023 - 2024</span>
+                        </div>
+                        <h3 class="chapter-title">The Academy</h3>
+                    </div>
+                    <div class="level-details">
+                        <div class="level-details-inner">
+                            <p>My tech journey started from zero when I entered college. Not wanting to fall behind, I studied C programming before classes even began, focusing on core logic and fundamentals. Exploring early web and application development gave me my first clear picture of how complete systems operate.</p>
+                        </div>
                     </div>
                 </div>
-
-                <div class="my-page">
-                    <div class="page-content">
-                        <h3 class="chapter-title">Chapter 2: First Spells</h3>
-                        <span class="page-date">2023 - 2024</span>
-                        <p>I crafted my first actual tools, learning the languages of the web. I contributed to real systems, turning theory into practice.</p>
-                    </div>
-                    <div class="page-number">1</div>
-                </div>
-
-                <div class="my-page">
-                    <div class="page-content">
-                        <h3 class="chapter-title">Chapter 3: The Forge</h3>
-                        <span class="page-date">Present Day</span>
-                        <p>Now, I build robust full-stack applications. I've learned that a great developer doesn't just write code; they architect experiences.</p>
-                    </div>
-                </div>
-
-                <div class="my-page">
-                    <div class="page-content">
-                        <h3 class="chapter-title">Chapter 4: The Shield</h3>
-                        <span class="page-date">The Future</span>
-                        <p>As an aspiring SOC Analyst, my focus is shifting towards protection. I am preparing to defend the very systems I've learned to build.</p>
-                    </div>
-                    <div class="page-number">2</div>
-                </div>
-
             </div>
-    </section>
 
-    <section id="skills" class="panel" style="flex-direction: column;">
-        <h2 style="font-size: 2.8rem; margin-bottom: 20px; color: #4a5d4e;">My Magic & Tools</h2>
-        
-        <div class="door-dial-wrapper">
-            <div class="dial-pointer"></div>
-            
-            <div class="magic-wheel" id="magic-wheel">
-                <div class="quadrant green" data-target="all" data-theme="theme-default" data-rotation="45" title="The Present (All)"></div>
-                <div class="quadrant black" data-target="tools" data-theme="theme-black" data-rotation="-45" title="The Wastes (Tools)"></div>
-                <div class="quadrant blue" data-target="web" data-theme="theme-blue" data-rotation="135" title="Port Haven (Web)"></div>
-                <div class="quadrant red" data-target="soc" data-theme="theme-red" data-rotation="-135" title="Kingsbury (SOC)"></div>
+            <div class="level-trail trail-right" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
             </div>
-        </div>
 
-        <div class="skills-grid">
-            <div class="skill-card web">HTML / CSS</div>
-            <div class="skill-card web">JavaScript</div>
-            <div class="skill-card web">React / PHP</div>
-            <div class="skill-card soc">Network Analysis</div>
-            <div class="skill-card soc">Wireshark</div>
-            <div class="skill-card soc">Threat Hunting</div>
-            <div class="skill-card tools">Git & GitHub</div>
-            <div class="skill-card tools">Linux Command Line</div>
+            <div class="level-step" data-level="2">
+                <button class="level-node" type="button" aria-expanded="false" aria-label="Toggle Level 2: First Spells">
+                    <span class="level-number">2</span>
+                </button>
+                <div class="level-card">
+                    <div class="level-card-header">
+                        <div class="level-meta">
+                            <span class="level-badge">Level 2</span>
+                            <span class="page-date">2024 - 2025</span>
+                        </div>
+                        <h3 class="chapter-title">First Spells</h3>
+                    </div>
+                    <div class="level-details">
+                        <div class="level-details-inner">
+                            <p>Despite knowing the basics, I felt stuck in a routine of just studying to pass my classes while building front-end features for team projects. A turning point came when my project manager asked why I was still coding everything manually in vanilla HTML and CSS under tight deadlines. That feedback pushed me to adopt modern frameworks and understand how speed and efficiency shape real development.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level-trail trail-left" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="level-step" data-level="3">
+                <button class="level-node" type="button" aria-expanded="false" aria-label="Toggle Level 3: The Forge">
+                    <span class="level-number">3</span>
+                </button>
+                <div class="level-card">
+                    <div class="level-card-header">
+                        <div class="level-meta">
+                            <span class="level-badge">Level 3</span>
+                            <span class="page-date">2025 - 2026</span>
+                        </div>
+                        <h3 class="chapter-title">The Forge</h3>
+                    </div>
+                    <div class="level-details">
+                        <div class="level-details-inner">
+                            <p>Determined to grow beyond academics, I stepped out of my comfort zone and joined the founding team of AWS Learning Club - QCU as Vice-Chief Marketing Officer. While building full-stack systems with AI assistance, I realized pure web development was not the path I wanted long-term. That honesty pushed me to keep exploring until I found a field that truly fit how I think.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level-trail trail-right" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="level-step" data-level="4">
+                <button class="level-node" type="button" aria-expanded="false" aria-label="Toggle Level 4: The Shield">
+                    <span class="level-number">4</span>
+                </button>
+                <div class="level-card">
+                    <div class="level-card-header">
+                        <div class="level-meta">
+                            <span class="level-badge">Level 4</span>
+                            <span class="page-date">Present</span>
+                        </div>
+                        <h3 class="chapter-title">The Horizon</h3>
+                    </div>
+                    <div class="level-details">
+                        <div class="level-details-inner">
+                            <p>In my final year, everything clicked as I found my niche in cybersecurity, digital forensics, and data analysis. Balancing my remaining time before graduation, I focused on hands-on security labs, CTF investigations, and attending tech community events that broadened my industry perspective. Every detour in college prepared me to step into Blue Team operations with clarity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <section id="projects" class="panel">
         <div class="content-box">
-            <h2>Academic Projects that We Made</h2>
-            <p>A collection of projects that I provide contribution as a developer.</p>
+            <h2 id="projects-heading">Academic Projects that I Develop</h2>
+            <p id="projects-subtitle">A collection of projects that I provide contribution as a developer.</p>
             
             <div class="projects-grid">
                 
-                <div class="project-card" data-category="web">
+                <div class="project-card" data-mode="web">
                     <div class="card-image">
                         <img src="images/foodandbeverages.gif" alt="Food and Beverage System">
                     </div>
                     <div class="card-content">
                         <h3>Food and Beverage</h3>
                         <p>A sub-system for hotel management system that focus on managing the restaurant operations.</p>
-                        <a href="https://food-and-beverages-system.onrender.com/" target="_blank" class="card-link">Check it out</a>
+                        <a href="https://food-and-beverages-system.onrender.com/" target="_blank" rel="noopener noreferrer" class="card-link">Check it out</a>
                     </div>
                 </div>
 
-                <div class="project-card" data-category="web">
+                <div class="project-card" data-mode="web">
                     <div class="card-image">
                         <img src="images/barangay-governance.gif" alt="Barangay E-Governance">
                     </div>
                     <div class="card-content">
                         <h3>Barangay E-Governance</h3>
                         <p>A system for managing and improving governance in local barangays.</p>
-                        <a href="https://github.com/Nishidell/E-Governance-System" target="_blank" class="card-link">Check it out</a>
+                        <a href="https://github.com/Nishidell/E-Governance-System" target="_blank" rel="noopener noreferrer" class="card-link">Check it out</a>
                     </div>
                 </div>
 
-                <div class="project-card" data-category="soc">
+                <div class="project-card" data-mode="web">
                     <div class="card-image">
                         <img src="images/cpusimulation.gif" alt="8-Bit CPU Simulator">
                     </div>
                     <div class="card-content">
                         <h3>8-Bit CPU Simulator</h3>
                         <p>A simulation of an 8-bit CPU for educational purposes.</p>
-                        <a href="https://tangerine-gaufre-024081.netlify.app/" target="_blank" class="card-link">Check it out</a>
+                        <a href="https://tangerine-gaufre-024081.netlify.app/" target="_blank" rel="noopener noreferrer" class="card-link">Check it out</a>
                     </div>
                 </div>
 
-                <div class="project-card" data-category="web">
-                    <div class="card-image">
-                        <img src="images/coffee.gif" alt="Coffee Marketing">
-                    </div>
-                    <div class="card-content">
-                        <h3>Coffee Marketing Page</h3>
-                        <p>A marketing campaign for promoting a new line of specialty coffee beans and packages.</p>
-                        <span class="card-link in-progress">In Progress</span>
-                    </div>
-                </div>
-                
-                <div class="project-card" data-category="tools">
-                    <div class="card-image">
-                        <img src="images/paper.gif" alt="Git-Press">
-                    </div>
-                    <div class="card-content">
-                        <h3>Git-Press</h3>
-                        <p>A gamified website that teaches how to use Git and GitHub through interactive challenges.</p>
-                        <span class="card-link in-progress">In Progress</span>
-                    </div>
-                </div>
-
-               <div class="project-card" data-category="web">
+                <div class="project-card" data-mode="web">
                     <div class="card-image">
                         <img src="images/queueing.gif" alt="Queueing Management">
                     </div>
                     <div class="card-content">
                         <h3>Queueing Management</h3>
                         <p>A system for managing and optimizing queue operations in school service systems.</p>
-                        <a href="https://school-qms.onrender.com/" target="_blank" class="card-link">Check it out</a>
+                        <a href="https://school-qms.onrender.com/" target="_blank" rel="noopener noreferrer" class="card-link">Check it out</a>
                     </div>
                 </div>
 
+                <!-- Example Cybersecurity & Data Cases (Templates to Replace Later) -->
+                <div class="project-card" data-mode="cybersec">
+                    <div class="card-image cyber-placeholder">
+                        <i class="fa-solid fa-database"></i>
+                        <span>Example Case 1</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Auth Log Brute-Force Investigation</h3>
+                        <p class="case-tags">SQL • Python • Log Analysis</p>
+                        <p>Querying failed login records to spot brute-force bursts, top attacker IPs, and targeted user accounts.</p>
+                        <span class="card-link example-badge">Example Template</span>
+                    </div>
                 </div>
+
+                <div class="project-card" data-mode="cybersec">
+                    <div class="card-image cyber-placeholder">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <span>Example Case 2</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Suspicious Traffic PCAP Analysis</h3>
+                        <p class="case-tags">Wireshark • TCP/IP • Threat Hunting</p>
+                        <p>Inspecting captured network packets to detect port scans, anomalous DNS requests, and unencrypted traffic.</p>
+                        <span class="card-link example-badge">Example Template</span>
+                    </div>
+                </div>
+
+                <div class="project-card" data-mode="cybersec">
+                    <div class="card-image cyber-placeholder">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <span>Example Case 3</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Phishing Email &amp; Header Triage</h3>
+                        <p class="case-tags">SPF / DKIM • OSINT • SOC Triage</p>
+                        <p>Checking email headers, spoofed sender domains, and suspicious links to classify alerts and document IOCs.</p>
+                        <span class="card-link example-badge">Example Template</span>
+                    </div>
+                </div>
+
+                <div class="project-card" data-mode="cybersec">
+                    <div class="card-image cyber-placeholder">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <span>Example Case 4</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Digital Forensics CTF Write-Up</h3>
+                        <p class="case-tags">Linux CLI • Forensics • Incident Timeline</p>
+                        <p>Reconstructing a compromise timeline from system artifacts, logs, and file hashes in a Blue Team lab.</p>
+                        <span class="card-link example-badge">Example Template</span>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
+
+    <section id="certifications" class="panel certifications-section">
+        <div class="content-box certs-container">
+            <h2>Certifications &amp; Training</h2>
+            <p class="certs-subtitle">Verified courses and credentials separated by track. Click any card to preview.</p>
+
+            <div class="certs-grid">
+                <!-- Development Certificates (Latest First) -->
+                <article class="cert-card" data-mode="web" data-cert-title="PRESS START: Game Development in Region 8" data-cert-issuer="DICT Region VIII / IIDB" data-cert-date="August 17, 2026" data-cert-img="images/certificates/development/1.pdf">
+                    <button class="cert-preview-thumb" type="button" aria-label="Preview PRESS START: Game Development in Region 8">
+                        <img src="images/certificates/development/1-thumb.png" alt="PRESS START: Game Development in Region 8 certificate" loading="lazy">
+                        <span class="cert-hover-tag"><i class="fa-solid fa-expand"></i> Preview</span>
+                    </button>
+                    <div class="cert-info">
+                        <h3>PRESS START: Game Development</h3>
+                        <p class="cert-meta">DICT Region VIII • Aug 17, 2026</p>
+                        <button class="card-link cert-preview-btn" type="button">Preview Certificate</button>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-mode="web" data-cert-title="Kiro Nexus: Introduction to Agentic Development" data-cert-issuer="AWS Cloud Club – QCU" data-cert-date="May 10, 2026" data-cert-img="images/certificates/development/2.pdf">
+                    <button class="cert-preview-thumb" type="button" aria-label="Preview Kiro Nexus Certificate">
+                        <img src="images/certificates/development/2-thumb.png" alt="Kiro Nexus: Introduction to Agentic Development certificate" loading="lazy">
+                        <span class="cert-hover-tag"><i class="fa-solid fa-expand"></i> Preview</span>
+                    </button>
+                    <div class="cert-info">
+                        <h3>Kiro Nexus: Agentic Development</h3>
+                        <p class="cert-meta">AWS Cloud Club – QCU • May 10, 2026</p>
+                        <button class="card-link cert-preview-btn" type="button">Preview Certificate</button>
+                    </div>
+                </article>
+
+                <!-- Cybersecurity & Data Analytics Certificates (Latest First) -->
+                <article class="cert-card" data-mode="cybersec" data-cert-title="Associate Data Analyst Certification" data-cert-issuer="DataCamp" data-cert-date="June 17, 2026" data-cert-img="images/certificates/cybersec/1.pdf">
+                    <button class="cert-preview-thumb" type="button" aria-label="Preview Associate Data Analyst Certification">
+                        <img src="images/certificates/cybersec/1-thumb.png" alt="Associate Data Analyst certificate" loading="lazy">
+                        <span class="cert-hover-tag"><i class="fa-solid fa-expand"></i> Preview</span>
+                    </button>
+                    <div class="cert-info">
+                        <h3>Associate Data Analyst</h3>
+                        <p class="cert-meta">DataCamp • Jun 17, 2026</p>
+                        <button class="card-link cert-preview-btn" type="button">Preview Certificate</button>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-mode="cybersec" data-cert-title="Joining Data in SQL" data-cert-issuer="DataCamp" data-cert-date="April 27, 2026" data-cert-img="images/certificates/cybersec/2.pdf">
+                    <button class="cert-preview-thumb" type="button" aria-label="Preview Joining Data in SQL Certificate">
+                        <img src="images/certificates/cybersec/2-thumb.png" alt="Joining Data in SQL certificate" loading="lazy">
+                        <span class="cert-hover-tag"><i class="fa-solid fa-expand"></i> Preview</span>
+                    </button>
+                    <div class="cert-info">
+                        <h3>Joining Data in SQL</h3>
+                        <p class="cert-meta">DataCamp • Apr 27, 2026</p>
+                        <button class="card-link cert-preview-btn" type="button">Preview Certificate</button>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-mode="cybersec" data-cert-title="Introduction to Data Security" data-cert-issuer="DataCamp" data-cert-date="April 24, 2026" data-cert-img="images/certificates/cybersec/3.pdf">
+                    <button class="cert-preview-thumb" type="button" aria-label="Preview Introduction to Data Security Certificate">
+                        <img src="images/certificates/cybersec/3-thumb.png" alt="Introduction to Data Security certificate" loading="lazy">
+                        <span class="cert-hover-tag"><i class="fa-solid fa-expand"></i> Preview</span>
+                    </button>
+                    <div class="cert-info">
+                        <h3>Introduction to Data Security</h3>
+                        <p class="cert-meta">DataCamp • Apr 24, 2026</p>
+                        <button class="card-link cert-preview-btn" type="button">Preview Certificate</button>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-mode="cybersec" data-cert-title="Intermediate SQL" data-cert-issuer="DataCamp" data-cert-date="April 23, 2026" data-cert-img="images/certificates/cybersec/4.pdf">
+                    <button class="cert-preview-thumb" type="button" aria-label="Preview Intermediate SQL Certificate">
+                        <img src="images/certificates/cybersec/4-thumb.png" alt="Intermediate SQL certificate" loading="lazy">
+                        <span class="cert-hover-tag"><i class="fa-solid fa-expand"></i> Preview</span>
+                    </button>
+                    <div class="cert-info">
+                        <h3>Intermediate SQL</h3>
+                        <p class="cert-meta">DataCamp • Apr 23, 2026</p>
+                        <button class="card-link cert-preview-btn" type="button">Preview Certificate</button>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-mode="cybersec" data-cert-title="Introduction to SQL" data-cert-issuer="DataCamp" data-cert-date="April 22, 2026" data-cert-img="images/certificates/cybersec/5.pdf">
+                    <button class="cert-preview-thumb" type="button" aria-label="Preview Introduction to SQL Certificate">
+                        <img src="images/certificates/cybersec/5-thumb.png" alt="Introduction to SQL certificate" loading="lazy">
+                        <span class="cert-hover-tag"><i class="fa-solid fa-expand"></i> Preview</span>
+                    </button>
+                    <div class="cert-info">
+                        <h3>Introduction to SQL</h3>
+                        <p class="cert-meta">DataCamp • Apr 22, 2026</p>
+                        <button class="card-link cert-preview-btn" type="button">Preview Certificate</button>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-mode="cybersec" data-cert-title="CyberSecure U: Defending the Digital World" data-cert-issuer="AWS Learning Club – QCU" data-cert-date="October 24, 2025" data-cert-img="images/certificates/cybersec/6.png">
+                    <button class="cert-preview-thumb" type="button" aria-label="Preview CyberSecure U Certificate">
+                        <img src="images/certificates/cybersec/6.png" alt="CyberSecure U: Defending the Digital World certificate" loading="lazy">
+                        <span class="cert-hover-tag"><i class="fa-solid fa-expand"></i> Preview</span>
+                    </button>
+                    <div class="cert-info">
+                        <h3>CyberSecure U: Defending the Digital World</h3>
+                        <p class="cert-meta">AWS Learning Club – QCU • Oct 24, 2025</p>
+                        <button class="card-link cert-preview-btn" type="button">Preview Certificate</button>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-mode="cybersec" data-cert-title="Cybersecurity Seminar: Demonstration of Ethical Hacking" data-cert-issuer="Quezon City University – CCS" data-cert-date="March 07, 2025" data-cert-img="images/certificates/cybersec/7.pdf">
+                    <button class="cert-preview-thumb" type="button" aria-label="Preview Ethical Hacking Seminar Certificate">
+                        <img src="images/certificates/cybersec/7-thumb.png" alt="Cybersecurity & Ethical Hacking Seminar certificate" loading="lazy">
+                        <span class="cert-hover-tag"><i class="fa-solid fa-expand"></i> Preview</span>
+                    </button>
+                    <div class="cert-info">
+                        <h3>Cybersecurity &amp; Ethical Hacking Seminar</h3>
+                        <p class="cert-meta">QCU CCS • Mar 07, 2025</p>
+                        <button class="card-link cert-preview-btn" type="button">Preview Certificate</button>
+                    </div>
+                </article>
+
+                <article class="cert-card" data-mode="cybersec" data-cert-title="Learn MySQL from Scratch for Data Science and Analytics" data-cert-issuer="Udemy" data-cert-date="December 03, 2024" data-cert-img="images/certificates/cybersec/8.pdf">
+                    <button class="cert-preview-thumb" type="button" aria-label="Preview Learn MySQL from Scratch Certificate">
+                        <img src="images/certificates/cybersec/8-thumb.png" alt="Learn MySQL from Scratch certificate" loading="lazy">
+                        <span class="cert-hover-tag"><i class="fa-solid fa-expand"></i> Preview</span>
+                    </button>
+                    <div class="cert-info">
+                        <h3>Learn MySQL from Scratch</h3>
+                        <p class="cert-meta">Udemy • Dec 03, 2024</p>
+                        <button class="card-link cert-preview-btn" type="button">Preview Certificate</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+        <div class="cert-modal-dialog">
+            <button id="cert-modal-close" class="cert-modal-close" type="button" aria-label="Close certificate preview">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="cert-modal-preview">
+                <img id="cert-modal-img" src="" alt="Certificate preview" hidden>
+                <iframe id="cert-modal-pdf" title="Certificate PDF preview" hidden></iframe>
+                <div id="cert-modal-empty" class="cert-modal-empty" hidden>
+                    <i class="fa-solid fa-award"></i>
+                    <p>No certificate file linked yet.</p>
+                </div>
+            </div>
+            <div class="cert-modal-footer">
+                <h3 id="cert-modal-title">Certificate Title</h3>
+                <p id="cert-modal-meta">Issuer • Date</p>
+                <a id="cert-modal-open" href="#" target="_blank" rel="noopener noreferrer" class="card-link cert-modal-open" hidden>Open in New Tab</a>
+            </div>
+        </div>
+    </div>
 
     <footer id="contact" class="site-footer">
         <div class="footer-content">
             <h2>Let's make something magical together.</h2>
             <p>Reach out directly or find me wandering the web.</p>
+
+            <div class="email-actions">
+                <a href="mailto:coton.francrandell.jasmeniz@gmail.com?subject=Portfolio%20Inquiry" class="email-btn">
+                    <i class="fa-solid fa-envelope"></i> Email Me
+                </a>
+                <button id="copy-email-btn" class="copy-email-btn" type="button" data-email="coton.francrandell.jasmeniz@gmail.com">
+                    <i class="fa-regular fa-copy"></i> Copy Email
+                </button>
+            </div>
             
             <div class="social-links">
-                <a href="https://github.com/Nishidell" target="_blank">
+                <a href="https://github.com/Nishidell" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-github"></i> GitHub
                 </a>
-                <a href="https://linkedin.com/in/franc-randell-coton-64a7a8331" target="_blank">
+                <a href="https://linkedin.com/in/franc-randell-coton-64a7a8331" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-linkedin"></i> LinkedIn
                 </a>
-                <a href="https://www.facebook.com/nishidell" target="_blank">
+                <a href="https://www.facebook.com/nishidell" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-facebook"></i> Facebook
                 </a>
-                <a href="https://www.instagram.com/nishidell/" target="_blank">
+                <a href="https://www.instagram.com/nishidell/" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-instagram"></i> Instagram
                 </a>
             </div>
@@ -238,7 +453,23 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+    <button id="floating-clock-toggle" class="floating-clock-btn" type="button" aria-label="Switch between Web Development (Light) and Cybersecurity (Dark)" title="Switch mode: Web Dev / Cybersecurity">
+        <svg class="half-clock-svg floating-clock-svg" viewBox="0 0 200 120" aria-hidden="true">
+            <path d="M 100 100 L 20 100 A 80 80 0 0 1 100 20 Z" class="clock-half-light" />
+            <path d="M 100 100 L 100 20 A 80 80 0 0 1 180 100 Z" class="clock-half-dark" />
+            <line x1="43" y1="43" x2="51" y2="51" class="clock-tick" />
+            <line x1="100" y1="22" x2="100" y2="33" class="clock-tick" />
+            <line x1="157" y1="43" x2="149" y2="51" class="clock-tick" />
+            <path d="M 20 100 A 80 80 0 0 1 180 100" class="clock-arch" />
+            <g class="clock-needle">
+                <line x1="100" y1="100" x2="100" y2="38" class="clock-hand-line" />
+            </g>
+            <circle cx="100" cy="100" r="13" class="clock-pivot-outer" />
+            <circle cx="100" cy="100" r="5" class="clock-pivot-inner" />
+        </svg>
+        <span class="floating-clock-label" id="floating-clock-label">Web Dev</span>
+    </button>
+
     <script src="script.js"></script>
     <script src="skill.js"></script>
     <script src="storybook.js"></script>
